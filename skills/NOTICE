@@ -1,0 +1,32 @@
+NOTICE — Third-Party Apache-2.0 Skills in CustomPipeLine/skills/
+
+This directory includes files adapted from:
+  Repository : https://github.com/NVlabs/nanolize
+  Commit     : 1eabee6
+  Copyright  : Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+  License    : Apache License 2.0 (see THIRD_PARTY_LICENSE-nanolize-APACHE-2.0.txt)
+
+Included verbatim:
+  - nano-coding/SKILL.md            (from nano-skill/SKILL.md)
+  - nano-code2video/references/blender.md
+  - nano-code2video/references/cpp.md
+  - nano-code2video/references/moderngl.md
+
+Modified for Windows + portable <00Pipeline>/Hyperframes toolchain (Apache-2.0 §4(b)):
+  - nano-code2video/assets/capture.cjs
+      * Added SPDX Apache-2.0 header noting local modifications.
+      * Replaced hardcoded 'ffmpeg' lookup with env override (FFMPEG_PATH /
+        HYPERFRAMES_FFMPEG_PATH) -> relative <00Pipeline>/Hyperframes/toolchain/
+        ffmpeg/bin/ffmpeg.exe discovery -> PATH fallback.
+      * Replaced Unix-only `which` browser probe with cross-platform `where.exe`
+        (win32) / `which` (POSIX), plus relative fallback to
+        <00Pipeline>/Hyperframes/.runtime/cache/chrome/chrome-headless-shell/
+        win64-*/chrome-headless-shell-win64/chrome-headless-shell.exe.
+  - nano-code2video/SKILL.md
+      * Added a concise Windows / <00Pipeline> portable toolchain section.
+  - nano-code2video/references/threejs.md
+      * Documented portable Node, FFmpeg, and headless browser resolution on Windows.
+  - nano-code2video/references/python2d.md
+      * Added Windows font path and portable FFmpeg usage note.
+  - nano-code2video/references/audio.md
+      * Added note on using SR = 48000 when mixing with ACE-Music / MOSS-SoundEffect / speech.cpp.

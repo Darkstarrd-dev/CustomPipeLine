@@ -6,7 +6,8 @@
 
 ## 许可证
 
-[MIT License](LICENSE) — 可自由使用、修改与分发。
+- 仓库自有内容：[MIT License](LICENSE) — 可自由使用、修改与分发。
+- `skills/` 下收录自 `NVlabs/nanolize` 的技能文件保留 **[Apache License 2.0](skills/THIRD_PARTY_LICENSE-nanolize-APACHE-2.0.txt)**（详见 [skills/NOTICE](skills/NOTICE)）。
 
 ## 目录结构
 
@@ -17,6 +18,11 @@ CustomPipeLine/
 │   ├── specs/              # 7 阶段串行工作流文档与 5 个精简 JSON Schema
 │   ├── templates/          # 新短片工程模板（project.json / scene_plan.json / edit_plan.json）
 │   └── tests/              # 端到端合成音视频单元测试
+├── skills/                 # 收录自 NVlabs/nanolize 的 Apache-2.0 技能（已做 Windows / U 盘便携适配）
+│   ├── NOTICE              # 上游来源与修改说明（Apache-2.0 §4(b)）
+│   ├── THIRD_PARTY_LICENSE-nanolize-APACHE-2.0.txt
+│   ├── nano-coding/        # 通用精简编程规则 skill
+│   └── nano-code2video/    # 代码生成视频 skill + Windows 便携 capture.cjs
 ├── launchers/              # 本机锁卡启动脚本快照（备份用途，原文件仍在各组件目录）
 │   ├── tela-3080ti.bat
 │   ├── acemusic-launcher.bat

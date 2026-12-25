@@ -23,7 +23,8 @@
 | **Speech** | `./Speech` | 本地 TTS / ASR / VAD | `speech.cpp` 0.20.0 Vulkan（Qwen3-TTS 1.7B / Qwen3-ASR 1.7B / Cohere Transcribe 2.1B / Silero VAD） |
 | **Hyperframes** | `./Hyperframes` | HTML/CSS/GSAP → 视频渲染（离线便携 runtime） | `repo/` 跟踪上游（`v0.10.63+47`）；`hyperframes.cmd`/`.sh` 全 `%~dp0` 便携 |
 | **OpenMontage** | `./OpenMontage` | 仅作只读参考库（AGPL-3.0） | 不装依赖、不改文件 |
-| **CustomPipeLine** | `./CustomPipeLine` | 本仓库：定制流程、脚本、启动器备份与 `PipelineKit` | MIT License，Public |
+| **nanolize** | `./nanolize` | 仅作只读参考库（Apache-2.0；`nano-coding` / `nano-code2video` 已收录至 `CustomPipeLine/skills/`） | Windows 不跑 Slurm harness |
+| **CustomPipeLine** | `./CustomPipeLine` | 本仓库：定制流程、脚本、启动器备份、`PipelineKit` 与 Apache-2.0 `skills/` | MIT License（第三方 skill 保留 Apache-2.0），Public |
 
 ## 3. 固定端口表
 

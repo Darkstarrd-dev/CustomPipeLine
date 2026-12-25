@@ -13,3 +13,4 @@
    - 实测踩坑经验：[docs/LESSONS_LEARNED.md](docs/LESSONS_LEARNED.md)
    - 7 阶段串行工作流：[PipelineKit/specs/pipeline_workflow.md](PipelineKit/specs/pipeline_workflow.md)
    - 工具箱说明：[PipelineKit/README.md](PipelineKit/README.md)
+   - 第三方技能来源与修改记录：[skills/NOTICE](skills/NOTICE)（Apache-2.0）
