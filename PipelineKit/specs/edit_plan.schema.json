@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LocalEditPlan",
+  "type": "object",
+  "required": ["cuts"],
+  "properties": {
+    "render_runtime": { "type": "string", "enum": ["ffmpeg", "hyperframes"], "default": "ffmpeg" },
+    "target_duration_seconds": { "type": "number", "exclusiveMinimum": 0 },
+    "default_xfade_seconds": { "type": "number", "minimum": 0, "default": 0.0 },
+    "cuts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "source"],
+        "properties": {
+          "id": { "type": "string" },
+          "source": { "type": "string" },
+          "in_seconds": { "type": "number", "minimum": 0, "default": 0.0 },
+          "out_seconds": { "type": "number", "minimum": 0 },
+          "timeline_start": { "type": "number", "minimum": 0 },
+          "xfade_seconds": { "type": "number", "minimum": 0 }
+        }
+      }
+    },
+    "audio": {
+      "type": "object",
+      "properties": {
+        "narrations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "src", "start_seconds"],
+            "properties": {
+              "id": { "type": "string" },
+              "src": { "type": "string" },
+              "start_seconds": { "type": "number", "minimum": 0 },
+              "atempo": { "type": "number", "exclusiveMinimum": 0, "default": 1.0 },
+              "volume": { "type": "number", "minimum": 0, "default": 1.0 }
+            }
+          }
+        },
+        "music": {
+          "type": "object",
+          "required": ["src"],
+          "properties": {
+            "src": { "type": "string" },
+            "offset_seconds": { "type": "number", "minimum": 0, "default": 0.0 },
+            "atempo": { "type": "number", "exclusiveMinimum": 0, "default": 1.0 },
+            "volume": { "type": "number", "minimum": 0, "default": 0.35 },
+            "fade_in_seconds": { "type": "number", "minimum": 0, "default": 0.0 },
+            "fade_out_seconds": { "type": "number", "minimum": 0, "default": 0.0 },
+            "loop": { "type": "boolean", "default": false }
+          }
+        },
+        "sfx": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "src", "start_seconds"],
+            "properties": {
+              "id": { "type": "string" },
+              "src": { "type": "string" },
+              "start_seconds": { "type": "number", "minimum": 0 },
+              "duration_seconds": { "type": "number", "exclusiveMinimum": 0 },
+              "volume": { "type": "number", "minimum": 0, "default": 0.85 },
+              "fade_in_seconds": { "type": "number", "minimum": 0, "default": 0.0 },
+              "fade_out_seconds": { "type": "number", "minimum": 0, "default": 0.0 }
+            }
+          }
+        },
+        "ducking": {
+          "type": "object",
+          "properties": {
+            "enabled": { "type": "boolean", "default": true },
+            "threshold": { "type": "number", "default": 0.04 },
+            "ratio": { "type": "number", "default": 6.0 },
+            "attack_ms": { "type": "number", "default": 60.0 },
+            "release_ms": { "type": "number", "default": 350.0 }
+          }
+        }
+      }
+    },
+    "audio_master": {
+      "type": "object",
+      "properties": {
+        "target_lufs": { "type": "number", "default": -14.0 },
+        "true_peak_db": { "type": "number", "default": -1.5 },
+        "lra": { "type": "number", "default": 11.0 }
+      }
+    }
+  }
+}

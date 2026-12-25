@@ -1,0 +1,76 @@
+{
+  "title": "Example Short Film",
+  "style_summary": "Warm winter twilight, soft snow, shallow depth of field",
+  "scenes": [
+    {
+      "id": "shot_01",
+      "act": 1,
+      "duration_seconds": 6.0,
+      "engine_mode": "fl2va",
+      "empty_shot": true,
+      "shot_intent": "Establish location and mood without risking character-sheet leak",
+      "description": "Snowy cobblestone lane with glowing bakery windows at dusk",
+      "texture_keywords": ["falling snow", "warm window fog", "wet cobblestones"],
+      "shot_language": {
+        "shot_size": "establishing",
+        "camera_movement": "dolly_in",
+        "lighting_key": "blue_hour"
+      },
+      "sfx_cue": "soft wind and distant church bell"
+    },
+    {
+      "id": "shot_02",
+      "act": 1,
+      "duration_seconds": 6.0,
+      "engine_mode": "ref2va",
+      "ref_is_sheet": true,
+      "refs": [
+        { "path": "../../work/chars/char_sheet.png", "role": "character", "is_sheet": true, "scale": "0.5mp" }
+      ],
+      "shot_intent": "Introduce protagonist walking through the cold street",
+      "description": "SINGLE PERSON ONLY — exactly one girl holding a wicker basket walking past glowing lanterns",
+      "prompt": "SINGLE PERSON ONLY — NOT a character reference sheet. One young girl walks left-to-right across the snowy lane.",
+      "texture_keywords": ["wool scarf", "breath vapor", "worn wicker"],
+      "shot_language": {
+        "shot_size": "medium",
+        "camera_movement": "tracking_right",
+        "lighting_key": "tungsten_warm"
+      },
+      "narration_id": "narr_01"
+    },
+    {
+      "id": "shot_03",
+      "act": 1,
+      "duration_seconds": 6.0,
+      "engine_mode": "ref2va",
+      "ref_is_sheet": true,
+      "hero_moment": true,
+      "refs": [
+        { "path": "../../work/chars/char_sheet.png", "role": "character", "is_sheet": true, "scale": "0.5mp" }
+      ],
+      "shot_intent": "Emotional peak as warm matchlight illuminates her eyes",
+      "description": "SINGLE PERSON ONLY — close-up of her face lit by a single match flame against dark snow",
+      "prompt": "SINGLE PERSON ONLY — NOT a character reference sheet. Warm amber match flame rises in close-up.",
+      "texture_keywords": ["flickering flame", "frost on lashes", "golden bokeh"],
+      "shot_language": {
+        "shot_size": "close_up",
+        "camera_movement": "static",
+        "lighting_key": "low_key"
+      },
+      "sfx_cue": "match strike flare"
+    },
+    {
+      "id": "shot_04",
+      "act": 1,
+      "duration_seconds": 6.0,
+      "engine_mode": "black",
+      "shot_intent": "Clean title card end slate rendered via ffmpeg",
+      "description": "Solid dark slate #0A0E14 with golden end-card title",
+      "shot_language": {
+        "shot_size": "wide",
+        "camera_movement": "static",
+        "lighting_key": "low_key"
+      }
+    }
+  ]
+}

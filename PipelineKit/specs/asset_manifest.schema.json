@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LocalAssetManifest",
+  "type": "object",
+  "required": ["assets"],
+  "properties": {
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "path", "producer"],
+        "properties": {
+          "id": { "type": "string" },
+          "type": { "type": "string", "enum": ["image", "video", "music", "sfx", "narration", "subtitle", "hyperframes"] },
+          "path": { "type": "string" },
+          "producer": {
+            "type": "string",
+            "enum": ["tela_h3_image", "tela_ref2va", "tela_fl2va", "tela_relayvsr", "acemusic", "moss_sfx", "speech_tts", "ffmpeg", "hyperframes", "manual"]
+          },
+          "duration_seconds": { "type": "number" },
+          "seed": { "type": "integer" },
+          "prompt_file": { "type": "string" },
+          "scene_id": { "type": "string" },
+          "notes": { "type": "string" }
+        }
+      }
+    }
+  }
+}

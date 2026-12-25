@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LocalScenePlan",
+  "type": "object",
+  "required": ["scenes"],
+  "properties": {
+    "title": { "type": "string" },
+    "style_summary": { "type": "string" },
+    "scenes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "duration_seconds", "engine_mode", "description"],
+        "properties": {
+          "id": { "type": "string" },
+          "act": { "type": "integer", "minimum": 1 },
+          "duration_seconds": { "type": "number", "exclusiveMinimum": 0 },
+          "engine_mode": {
+            "type": "string",
+            "enum": ["ref2va", "fl2va", "i2va", "t2va", "h3_image", "viggle-swap", "viggle-edit", "hyperframes", "black"]
+          },
+          "empty_shot": { "type": "boolean", "default": false },
+          "ref_is_sheet": { "type": "boolean", "default": false },
+          "allow_multi_person": { "type": "boolean", "default": false },
+          "hero_moment": { "type": "boolean", "default": false },
+          "shot_intent": { "type": "string" },
+          "description": { "type": "string" },
+          "prompt": { "type": "string" },
+          "texture_keywords": { "type": "array", "items": { "type": "string" } },
+          "refs": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                { "type": "string" },
+                {
+                  "type": "object",
+                  "required": ["path"],
+                  "properties": {
+                    "path": { "type": "string" },
+                    "role": { "type": "string", "enum": ["character", "environment", "style", "guide_video"] },
+                    "is_sheet": { "type": "boolean" },
+                    "scale": { "type": "string" }
+                  }
+                }
+              ]
+            }
+          },
+          "shot_language": {
+            "type": "object",
+            "properties": {
+              "shot_size": {
+                "type": "string",
+                "enum": ["extreme_wide", "wide", "medium_wide", "medium", "medium_close", "close_up", "extreme_close_up", "over_shoulder", "insert", "establishing"]
+              },
+              "camera_movement": {
+                "type": "string",
+                "enum": ["static", "pan_left", "pan_right", "tilt_up", "tilt_down", "dolly_in", "dolly_out", "tracking_left", "tracking_right", "crane_up", "crane_down", "handheld", "steadicam", "orbital", "zoom_in", "zoom_out"]
+              },
+              "lighting_key": {
+                "type": "string",
+                "enum": ["high_key", "low_key", "natural", "golden_hour", "blue_hour", "tungsten_warm", "neon", "silhouette", "rim_lit", "volumetric", "overcast_soft"]
+              },
+              "depth_of_field": { "type": "string", "enum": ["shallow", "medium", "deep"] }
+            }
+          },
+          "sfx_cue": { "type": "string" },
+          "narration_id": { "type": "string" }
+        }
+      }
+    }
+  }
+}

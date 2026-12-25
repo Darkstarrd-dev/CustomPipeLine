@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LocalQAReport",
+  "type": "object",
+  "required": ["passed", "media", "issues"],
+  "properties": {
+    "passed": { "type": "boolean" },
+    "media": { "type": "object" },
+    "loudness": { "type": ["object", "null"] },
+    "issues": { "type": "array", "items": { "type": "string" } },
+    "review_frames": { "type": "object" }
+  }
+}

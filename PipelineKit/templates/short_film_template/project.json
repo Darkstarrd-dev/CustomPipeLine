@@ -1,0 +1,23 @@
+{
+  "id": "20261225-example-short-film",
+  "title": "Example Short Film",
+  "style": "live-action cinematic photorealistic",
+  "audio_architecture": "single_narrator",
+  "output_spec": {
+    "width": 832,
+    "height": 480,
+    "fps": 24,
+    "target_duration_seconds": 24,
+    "target_lufs": -14.0
+  },
+  "stage_status": {
+    "brief": "done",
+    "scene_plan": "pending",
+    "refs": "pending",
+    "visuals": "pending",
+    "audio": "pending",
+    "edit_mix": "pending",
+    "compose_qa": "pending"
+  },
+  "notes": "Copy this template into C:\\00Pipeline\\Project\\YYYYMMDD-<slug>\\inputs\\prompts\\"
+}

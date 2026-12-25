@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LocalPipelineProject",
+  "type": "object",
+  "required": ["id", "title", "output_spec", "stage_status"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[0-9]{8}-[a-z0-9-]+$" },
+    "title": { "type": "string", "minLength": 1 },
+    "style": { "type": "string" },
+    "audio_architecture": {
+      "type": "string",
+      "enum": ["instrumental_only", "single_narrator", "character_dialogue", "narrator_plus_characters"]
+    },
+    "output_spec": {
+      "type": "object",
+      "required": ["width", "height", "fps"],
+      "properties": {
+        "width": { "type": "integer", "minimum": 128 },
+        "height": { "type": "integer", "minimum": 128 },
+        "fps": { "type": "number", "minimum": 1 },
+        "target_duration_seconds": { "type": "number", "minimum": 1 },
+        "target_lufs": { "type": "number", "default": -14.0 }
+      }
+    },
+    "stage_status": {
+      "type": "object",
+      "properties": {
+        "brief": { "type": "string", "enum": ["pending", "in_progress", "done", "skipped"] },
+        "scene_plan": { "type": "string", "enum": ["pending", "in_progress", "done", "skipped"] },
+        "refs": { "type": "string", "enum": ["pending", "in_progress", "done", "skipped"] },
+        "visuals": { "type": "string", "enum": ["pending", "in_progress", "done", "skipped"] },
+        "audio": { "type": "string", "enum": ["pending", "in_progress", "done", "skipped"] },
+        "edit_mix": { "type": "string", "enum": ["pending", "in_progress", "done", "skipped"] },
+        "compose_qa": { "type": "string", "enum": ["pending", "in_progress", "done", "skipped"] }
+      }
+    },
+    "notes": { "type": "string" }
+  }
+}
