@@ -1,6 +1,6 @@
-# AGENTS.md — C:\00Pipeline\CustomPipeLine
+# AGENTS.md — CustomPipeLine
 
-本仓库是本机全本地创作管线的**定制流程、工具与经验记录唯一真源**。
+本仓库位于 `<00Pipeline>/CustomPipeLine`（默认相对 `00Pipeline` 根目录定位，可直接随 U 盘迁移），是本机全本地创作管线的**定制流程、工具与经验记录唯一真源**。
 
 ## 使用原则
 

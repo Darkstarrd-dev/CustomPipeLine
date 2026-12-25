@@ -9,8 +9,14 @@ import subprocess
 from pathlib import Path
 from typing import Any
 
+# Derive the 00Pipeline root relative to this file:
+# <PIPELINE_ROOT>/CustomPipeLine/PipelineKit/pk/_media.py -> parents[3]
+PIPELINE_ROOT = Path(
+    os.environ.get("PIPELINE_ROOT") or Path(__file__).resolve().parents[3]
+).resolve()
+
 _FALLBACK_FFMPEG_DIRS = [
-    Path(r"C:\00Pipeline\Hyperframes\toolchain\ffmpeg\bin"),
+    PIPELINE_ROOT / "Hyperframes" / "toolchain" / "ffmpeg" / "bin",
 ]
 
 

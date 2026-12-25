@@ -1,6 +1,6 @@
 # OpenMontage 对比评估与取舍记录（2026-12-25）
 
-上游仓库：`https://github.com/OpenMontageInc/OpenMontage`（本地只读克隆于 `C:\00Pipeline\OpenMontage`，`main @ cdf36a0`，AGPL-3.0）。
+上游仓库：`https://github.com/OpenMontageInc/OpenMontage`（本地只读克隆于 `<00Pipeline>/OpenMontage`，`main @ cdf36a0`，AGPL-3.0）。
 
 ## 核心结论
 

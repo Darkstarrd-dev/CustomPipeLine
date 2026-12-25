@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from pk._media import find_binary, probe_media
+from pk._media import PIPELINE_ROOT, _FALLBACK_FFMPEG_DIRS, find_binary, probe_media
 from pk.audio_energy import analyze_audio_energy
 from pk.audio_mixer import mix_audio_from_plan
 from pk.validate_comp import validate_edit_plan
@@ -35,6 +35,13 @@ def _run_ffmpeg(*args: str) -> None:
 
 
 class PipelineKitTests(unittest.TestCase):
+    def test_pipeline_root_is_relative(self) -> None:
+        self.assertEqual(PIPELINE_ROOT, ROOT.parent.parent)
+        self.assertEqual(
+            _FALLBACK_FFMPEG_DIRS[0],
+            PIPELINE_ROOT / "Hyperframes" / "toolchain" / "ffmpeg" / "bin",
+        )
+
     def test_template_scene_plan_passes_cleanly(self) -> None:
         tpl = ROOT / "templates" / "short_film_template" / "scene_plan.json"
         res = check_scene_plan_file(tpl)

@@ -16,7 +16,7 @@
 
 ## 工程目录约定
 
-统一建在 `C:\00Pipeline\Project\YYYYMMDD-<english-slug>\`：
+统一建在 `<00Pipeline>/Project/YYYYMMDD-<english-slug>/`：
 
 ```text
 ├── inputs/

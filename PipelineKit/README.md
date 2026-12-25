@@ -17,7 +17,8 @@
 ## 常用命令（PowerShell）
 
 ```powershell
-$env:PYTHONPATH = 'C:\00Pipeline\CustomPipeLine\PipelineKit'
+# 在 <00Pipeline> 根目录执行（可任意盘符）
+$env:PYTHONPATH = (Resolve-Path '.\CustomPipeLine\PipelineKit').Path
 
 # 1. 分镜质检 + Tela 防泄漏检查
 python -m pk check-scenes .\inputs\prompts\scene_plan.json

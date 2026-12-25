@@ -11,17 +11,19 @@
 | CPU / RAM | Ryzen 9 5950X (16C/32T) / 96 GB RAM | 支持流式卸载与 CPU VAD |
 | 精度偏好 | Ampere `sm_86` | 优先 **INT4 (W4A8)** / **INT8**；不用 Blackwell 专属 NVFP4 |
 
-## 2. 组件清单（根目录 `C:\00Pipeline\`）
+## 2. 组件清单（相对根目录 `<00Pipeline>/`）
 
-| 组件 | 路径 | 用途 | 关键入口 / 版本 |
+所有脚本、工具与配置均以 `<00Pipeline>` 为相对根目录（通过 `%~dp0` 或 `Path(__file__).resolve()` 自动推导），可直接随整个 `00Pipeline` 目录复制到 U 盘在任意盘符运行。
+
+| 组件 | 相对路径 | 用途 | 关键入口 / 版本 |
 |---|---|---|---|
-| **Tela** | `C:\00Pipeline\Tela` | MiniMax-H3 本地视频/图像生成（FL2VA / Ref2VA / H3-Image）+ RelayVSR ×2 + ReFrame | `tela.exe` v0.5.26 (cu134) + Studio v0.5.8；入口 `启动Tela-仅3080Ti.bat` |
-| **ACE-Music-V1-Flash** | `C:\00Pipeline\ACE-Music-V1-Flash` | 本地音乐/配乐/合唱生成（48 kHz 立体声 FLAC） | `acemusic.exe` v0.4.0（`lm-int8`+`dit`+`decoder`）；入口 `launcher.bat`，用完 `service stop` |
-| **MOSS-SoundEffect v2** | `C:\00Pipeline\MOSS-SoundEffect` | 本地文生音效（48 kHz 单声道 WAV，Apache-2.0） | `audio.cpp` v0.2.1 (`sm_86` CUDA) + `q8_0` GGUF；入口 `launcher.bat` 或 `audiocpp_cli.exe` |
-| **Speech** | `C:\00Pipeline\Speech` | 本地 TTS / ASR / VAD | `speech.cpp` 0.20.0 Vulkan（Qwen3-TTS 1.7B / Qwen3-ASR 1.7B / Cohere Transcribe 2.1B / Silero VAD） |
-| **Hyperframes** | `C:\00Pipeline\Hyperframes` | HTML/CSS/GSAP → 视频渲染（离线便携 runtime） | `repo/` 跟踪上游（`v0.10.63+47`）；根目录放 `toolchain/`、`.runtime/`、`artifacts/` |
-| **OpenMontage** | `C:\00Pipeline\OpenMontage` | 仅作只读参考库（AGPL-3.0） | 不装依赖、不改文件 |
-| **CustomPipeLine** | `C:\00Pipeline\CustomPipeLine` | 本仓库：定制流程、脚本、启动器备份与 `PipelineKit` | MIT License，Public |
+| **Tela** | `./Tela` | MiniMax-H3 本地视频/图像生成（FL2VA / Ref2VA / H3-Image）+ RelayVSR ×2 + ReFrame | `tela.exe` v0.5.26 (cu134) + Studio v0.5.8；入口 `启动Tela-仅3080Ti.bat`（`TELA_MODELS=%~dp0models`） |
+| **ACE-Music-V1-Flash** | `./ACE-Music-V1-Flash` | 本地音乐/配乐/合唱生成（48 kHz 立体声 FLAC） | `acemusic.exe` v0.4.0（`lm-int8`+`dit`+`decoder`）；入口 `launcher.bat`（`%~dp0` 定位模型），用完 `service stop` |
+| **MOSS-SoundEffect v2** | `./MOSS-SoundEffect` | 本地文生音效（48 kHz 单声道 WAV，Apache-2.0） | `audio.cpp` v0.2.1 (`sm_86` CUDA) + `q8_0` GGUF；入口 `launcher.bat`（`%~dp0`）或 `audiocpp_cli.exe` |
+| **Speech** | `./Speech` | 本地 TTS / ASR / VAD | `speech.cpp` 0.20.0 Vulkan（Qwen3-TTS 1.7B / Qwen3-ASR 1.7B / Cohere Transcribe 2.1B / Silero VAD） |
+| **Hyperframes** | `./Hyperframes` | HTML/CSS/GSAP → 视频渲染（离线便携 runtime） | `repo/` 跟踪上游（`v0.10.63+47`）；`hyperframes.cmd`/`.sh` 全 `%~dp0` 便携 |
+| **OpenMontage** | `./OpenMontage` | 仅作只读参考库（AGPL-3.0） | 不装依赖、不改文件 |
+| **CustomPipeLine** | `./CustomPipeLine` | 本仓库：定制流程、脚本、启动器备份与 `PipelineKit` | MIT License，Public |
 
 ## 3. 固定端口表
 
@@ -36,8 +38,20 @@
 
 ## 4. 综合工程目录规范
 
-统一建在 `C:\00Pipeline\Project\YYYYMMDD-<english-slug>\`：
+统一建在 `<00Pipeline>/Project/YYYYMMDD-<english-slug>/`：
 
 - `inputs/` — 原始参考图、`DESIGN.md`、`project.json`、`scene_plan.json`、提示词脚本
 - `work/` — 角色锚点图、逐镜视频、音乐 FLAC、音效 WAV、旁白 WAV、混音滤镜与 QC 拼图
 - `outputs/` — 最终成片 MP4
+
+## 5. U 盘迁移 / 跨电脑运行检查清单
+
+1. **已完全便携（复制整个 `00Pipeline` 目录即可用）**：
+   - `Hyperframes`（`hyperframes.cmd` / `hyperframes.sh` 自带 Node + FFmpeg + Chrome headless）
+   - `Tela`（`启动Tela-仅3080Ti.bat` 使用 `%~dp0models`，`studio_config.json` 已移除硬编码 `models_dir`）
+   - `MOSS-SoundEffect`（`launcher.bat` 使用 `%~dp0`）
+   - `CustomPipeLine/PipelineKit`（`pk/_media.py` 通过 `Path(__file__).resolve().parents[3]` 自动推导 `<00Pipeline>`，回退查找 `<00Pipeline>/Hyperframes/toolchain/ffmpeg/bin`）
+2. **换到新电脑时需确认的两处机器级安装 / 显卡编号**：
+   - `ACE-Music-V1-Flash` 的 `acemusic.exe`（`%USERPROFILE%\.local\bin\`）与推理 venv（`%LOCALAPPDATA%\acemusic\runtime\`）默认不在 `00Pipeline` 内，换机需重装运行环境（模型目录 `models/` 已随 U 盘携带）。
+   - `Speech` 的 `speech.exe`（`%LOCALAPPDATA%\Programs\speech.cpp\current\`）默认不在 `00Pipeline` 内，换机需装对应预编译包（`models/` 已随 U 盘携带）。
+   - 若新电脑只有**单张 NVIDIA 显卡**，请把各启动器里的 `CUDA_VISIBLE_DEVICES=1` 改为 `0`（或移除）。

@@ -30,7 +30,8 @@ CustomPipeLine/
 ## 快速使用 `PipelineKit`
 
 ```powershell
-$env:PYTHONPATH = 'C:\00Pipeline\CustomPipeLine\PipelineKit'
+# 假设当前工作目录在 <00Pipeline> 下（例如 D:\00Pipeline 或 E:\00Pipeline）
+$env:PYTHONPATH = (Resolve-Path '.\CustomPipeLine\PipelineKit').Path
 
 # 1. 分镜多样性 + Tela 防泄漏检查
 python -m pk check-scenes .\inputs\prompts\scene_plan.json
@@ -51,8 +52,8 @@ python -m pk qa .\outputs\final.mp4 --expect-width 832 --expect-height 480 --exp
 ## 运行单元测试
 
 ```powershell
-$env:PYTHONPATH = 'C:\00Pipeline\CustomPipeLine\PipelineKit'
-python -m unittest discover -s 'C:\00Pipeline\CustomPipeLine\PipelineKit\tests' -v
+$env:PYTHONPATH = (Resolve-Path '.\CustomPipeLine\PipelineKit').Path
+python -m unittest discover -s '.\CustomPipeLine\PipelineKit\tests' -v
 ```
 
 ## 注意事项
